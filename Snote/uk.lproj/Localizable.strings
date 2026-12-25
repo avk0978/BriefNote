@@ -1,19 +1,15 @@
-/* 
-  Localizable.strings
-  Snote
-
-  Created by Andrey Kolpakov on 08.12.2017.
-  Copyright © 2017 Andrey Kolpakov. All rights reserved.
-*/
-"My notes" = "Мої  нотатки";
+/* Localizable.strings (uk) */
+"My notes" = "Мої нотатки";
 "Unblock" = "Розблокувати";
 "Block" = "Блокувати";
-"Cancel" = "Відміна";
+"Cancel" = "Скасувати";
 "Delete" = "Видалити";
 "Send" = "Переслати";
 "Title of this note" = "Назва нотатки";
 "Empty notes don't save" = "Порожні нотатки не зберігаються";
-"OK" = "Так";
+"OK" = "OK";
 "Notes" = "Нотатки";
 "Note" = "Нотатка";
 "New note" = "Нова нотатка";
+"Could not save the note" = "Не вдалося зберегти нотатку";
+"Could not delete the note" = "Не вдалося видалити нотатку";

@@ -9,99 +9,127 @@
 import UIKit
 import CoreData
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         return true
     }
 
-    func applicationWillResignActive(_ application: UIApplication) {
-        // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
-        // Use this method to pause ongoing tasks, disable timers, and invalidate graphics rendering callbacks. Games should use this method to pause the game.
-    }
-
     func applicationDidEnterBackground(_ application: UIApplication) {
-        // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
-        // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
-    }
-
-    func applicationWillEnterForeground(_ application: UIApplication) {
-        // Called as part of the transition from the background to the active state; here you can undo many of the changes made on entering the background.
-    }
-
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+        saveContext()
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
-        // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
-        // Saves changes in the application's managed object context before the application terminates.
-        self.saveContext()
+        saveContext()
     }
-    
-    //Add 3D Touch menu
-    
+
+    // MARK: - Home Screen quick action "Add a Note"
+
     func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
-        if shortcutItem.type == "AddNote" {
-            let sb = UIStoryboard(name: "Main", bundle: nil)
-            let addVC = sb.instantiateViewController(withIdentifier: "AddPrevVC") as! AddPrevViewController
-            let root = UIApplication.shared.keyWindow?.rootViewController
-            root?.present(addVC, animated: true, completion: {() -> () in
-                completionHandler(true)
-                })
+        guard shortcutItem.type == "AddNote", var top = window?.rootViewController else {
+            completionHandler(false)
+            return
+        }
+        // Present above whatever is on screen (for example an open note).
+        while let presented = top.presentedViewController { top = presented }
+        if top is AddPrevViewController {
+            completionHandler(true)
+            return
+        }
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let addVC = storyboard.instantiateViewController(withIdentifier: "AddPrevVC")
+        top.present(addVC, animated: true) {
+            completionHandler(true)
         }
     }
-    
 
     // MARK: - Core Data stack
 
     lazy var persistentContainer: NSPersistentContainer = {
-        /*
-         The persistent container for the application. This implementation
-         creates and returns a container, having loaded the store for the
-         application to it. This property is optional since there are legitimate
-         error conditions that could cause the creation of the store to fail.
-        */
         let container = NSPersistentContainer(name: "Snote")
-        container.loadPersistentStores(completionHandler: { (storeDescription, error) in
+        container.loadPersistentStores { _, error in
             if let error = error as NSError? {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                 
-                /*
-                 Typical reasons for an error here include:
-                 * The parent directory does not exist, cannot be created, or disallows writing.
-                 * The persistent store is not accessible, due to permissions or data protection when the device is locked.
-                 * The device is out of space.
-                 * The store could not be migrated to the current model version.
-                 Check the error message to determine what the actual problem was.
-                 */
+                // The notes database cannot be opened (for example the device is out of space).
+                // There is nothing useful the app can show without it.
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
-        })
+        }
         return container
     }()
 
-    // MARK: - Core Data Saving support
+    // MARK: - Core Data saving support
 
-    func saveContext () {
+    func saveContext() {
         let context = persistentContainer.viewContext
-        if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                let nserror = error as NSError
-                fatalError("Unresolved error \(nserror), \(nserror.userInfo)")
-            }
+        guard context.hasChanges else { return }
+        do {
+            try context.save()
+        } catch {
+            print("Could not save notes: \(error.localizedDescription)")
+        }
+    }
+}
+
+// MARK: - Shared helpers
+
+enum NoteStore {
+
+    // Photos are stored as JPEG: much smaller than PNG for camera pictures.
+    static func imageData(_ image: UIImage) -> Data? {
+        return image.jpegData(compressionQuality: 0.85)
+    }
+
+    // Saves a new note. Returns false (and shows an alert) if the note is empty or could not be saved.
+    @discardableResult
+    static func saveNewNote(title: String?, text: String?, image: UIImage?, from viewController: UIViewController) -> Bool {
+        let title = title ?? ""
+        let text = text ?? ""
+        guard !title.isEmpty || !text.isEmpty else {
+            showAlert(NSLocalizedString("Empty notes don't save", comment: "Empty notes don't save"), on: viewController)
+            return false
+        }
+        guard let context = (UIApplication.shared.delegate as? AppDelegate)?.persistentContainer.viewContext else {
+            return false
+        }
+        let note = Notes(context: context)
+        note.block = false
+        note.name = title
+        note.text = text
+        note.date = Date()
+        note.image = image.flatMap { imageData($0) }
+        do {
+            try context.save()
+            return true
+        } catch {
+            context.delete(note)
+            showAlert(NSLocalizedString("Could not save the note", comment: "Save error"), on: viewController)
+            return false
         }
     }
 
+    static func showAlert(_ message: String, on viewController: UIViewController) {
+        let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: "OK"), style: .cancel, handler: nil))
+        viewController.present(alert, animated: true, completion: nil)
+    }
 }
 
+// Moves the bottom of a note editor above the keyboard.
+enum KeyboardFollower {
+
+    static func observe(_ observer: Any, show: Selector, hide: Selector) {
+        NotificationCenter.default.addObserver(observer, selector: show, name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(observer, selector: hide, name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+
+    // Keyboard height minus the bottom safe area (the constraint is attached to the safe area).
+    static func bottomInset(for notification: Notification, in view: UIView) -> CGFloat {
+        guard let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return 0 }
+        let keyboardInView = view.convert(frame, from: nil)
+        let overlap = view.bounds.maxY - keyboardInView.minY
+        return max(0, overlap - view.safeAreaInsets.bottom)
+    }
+}

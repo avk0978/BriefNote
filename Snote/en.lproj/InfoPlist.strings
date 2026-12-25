@@ -1,10 +1,6 @@
-/* 
-  InfoPlist.strings
-  Snote
-
-  Created by Andrey Kolpakov on 16.12.2017.
-  Copyright © 2017 Andrey Kolpakov. All rights reserved.
-*/
-shortcutTitleLabel = "Add a Note";
+/* InfoPlist.strings (en) */
+"shortcutTitleLabel" = "Add a Note";
 "CFBundleDisplayName" = "SNotes";
-"NSHumanReadableCopyright" = "2017, Andrey Kolpakov, a.v.kolpakov@gmail.com, All rights reserved";
+"NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
+"NSCameraUsageDescription" = "The camera is used to take a photo and attach it to a note.";
+"NSPhotoLibraryUsageDescription" = "Your photos are used to attach a picture to a note.";

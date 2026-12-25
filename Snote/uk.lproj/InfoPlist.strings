@@ -1,11 +1,6 @@
-/* 
-  InfoPlist.strings
-  Snote
-
-  Created by Andrey Kolpakov on 16.12.2017.
-  Copyright © 2017 Andrey Kolpakov. All rights reserved.
-*/
-
-shortcutTitleLabel = "Додати нотатку";
+/* InfoPlist.strings (uk) */
+"shortcutTitleLabel" = "Додати нотатку";
 "CFBundleDisplayName" = "SNotes";
-"NSHumanReadableCopyright" = "2017, Розробник: Андрiй Колпаков, a.v.kolpakov@gmail.com";
+"NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
+"NSCameraUsageDescription" = "Камера потрібна, щоб сфотографувати й прикріпити знімок до нотатки.";
+"NSPhotoLibraryUsageDescription" = "Доступ до фото потрібен, щоб прикріпити зображення до нотатки.";

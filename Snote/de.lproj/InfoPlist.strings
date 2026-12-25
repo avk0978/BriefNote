@@ -1,0 +1,6 @@
+/* InfoPlist.strings (de) */
+"shortcutTitleLabel" = "Notiz hinzufügen";
+"CFBundleDisplayName" = "SNotes";
+"NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
+"NSCameraUsageDescription" = "Die Kamera wird verwendet, um ein Foto aufzunehmen und an eine Notiz anzuhängen.";
+"NSPhotoLibraryUsageDescription" = "Deine Fotos werden verwendet, um ein Bild an eine Notiz anzuhängen.";

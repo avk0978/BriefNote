@@ -1,0 +1,15 @@
+/* Localizable.strings (en) */
+"My notes" = "My notes";
+"Unblock" = "Unblock";
+"Block" = "Block";
+"Cancel" = "Cancel";
+"Delete" = "Delete";
+"Send" = "Send";
+"Title of this note" = "Title of this note";
+"Empty notes don't save" = "Empty notes don't save";
+"OK" = "OK";
+"Notes" = "Notes";
+"Note" = "Note";
+"New note" = "New note";
+"Could not save the note" = "Could not save the note";
+"Could not delete the note" = "Could not delete the note";

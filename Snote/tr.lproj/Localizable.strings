@@ -1,19 +1,15 @@
-/* 
-  Localizable.strings
-  Snote
-
-  Created by Andrey Kolpakov on 08.12.2017.
-  Copyright © 2017 Andrey Kolpakov. All rights reserved.
-*/
+/* Localizable.strings (tr) */
 "My notes" = "Notlarım";
-"Unblock" = "Engellemeyi Kaldır";
-"Block" = "Blok";
+"Unblock" = "Kilidi aç";
+"Block" = "Kilitle";
 "Cancel" = "İptal";
-"Delete"= "Sil";
+"Delete" = "Sil";
 "Send" = "Gönder";
 "Title of this note" = "Not başlığı";
-"Empty notes don't save" = "Boş notlar kaydedilmedi";
+"Empty notes don't save" = "Boş notlar kaydedilmez";
 "OK" = "Tamam";
 "Notes" = "Notlar";
 "Note" = "Not";
 "New note" = "Yeni not";
+"Could not save the note" = "Not kaydedilemedi";
+"Could not delete the note" = "Not silinemedi";
