@@ -1,0 +1,30 @@
+name: Build check
+
+# Compiles the app for the iOS Simulator (no signing) on every push.
+# App Store builds go through Xcode Cloud; this only checks that the code builds.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild \
+            -project Snote.xcodeproj \
+            -scheme Snote \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee build.log
+          exit ${PIPESTATUS[0]}
+      - name: Warnings summary
+        if: always()
+        run: grep -E "warning:|error:" build.log | sort -u | head -100 || true
