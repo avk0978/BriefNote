@@ -9,3 +9,7 @@ search, lock a note against deletion, share a note, and a Home Screen quick acti
 
 App Store: "Brief notes" (first released 2018). Version 3.6 (2026) modernizes the 2019 code base:
 Swift 5, swipe actions, search in the navigation bar, JPEG photos, privacy manifest.
+
+## Privacy policy
+
+https://kv.in.ua/snotes/privacy/ (source: `docs/privacy/index.html`, 8 languages). The app collects no data.
