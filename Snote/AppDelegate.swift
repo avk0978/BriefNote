@@ -14,6 +14,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
+    func application(_ application: UIApplication, willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        #if DEBUG
+        DemoContent.seedIfRequested(into: persistentContainer.viewContext)
+        #endif
+        return true
+    }
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         return true
     }
@@ -133,3 +140,162 @@ enum KeyboardFollower {
         return max(0, overlap - view.safeAreaInsets.bottom)
     }
 }
+
+#if DEBUG
+// MARK: - Demo content for App Store screenshots (Debug builds only)
+//
+// Launch arguments:  -demoSeed            replace all notes with sample notes in the current language
+//                    -demoScreen <name>   list | detail | search | add
+enum DemoContent {
+
+    private struct Sample {
+        let title: String
+        let text: String
+        let minutesAgo: Double
+        let blocked: Bool
+        let picture: Int   // 0 = no picture, 1 = mountains, 2 = sunset at sea
+    }
+
+    static var screen: String? { UserDefaults.standard.string(forKey: "demoScreen") }
+    private static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-demoSeed") }
+    private static var shown = false
+
+    private static var language: String {
+        let code = String((Locale.preferredLanguages.first ?? "en").prefix(2))
+        return ["ru", "uk"].contains(code) ? code : "en"
+    }
+
+    static var searchQuery: String { language == "en" ? "sea" : "мор" }
+
+    private static var samples: [Sample] {
+        switch language {
+        case "ru":
+            return [
+                Sample(title: "Список покупок", text: "Молоко, хлеб, яйца, яблоки, кофе в зёрнах, оливковое масло", minutesAgo: 12, blocked: false, picture: 0),
+                Sample(title: "Поездка в горы", text: "Проверить машину, взять тёплые куртки, зарядку и термос. Выезд в 7:00.", minutesAgo: 95, blocked: false, picture: 1),
+                Sample(title: "Идеи на выходные", text: "Прогуляться по старому городу, зайти в новое кафе у парка, позвонить родителям.", minutesAgo: 300, blocked: false, picture: 0),
+                Sample(title: "Wi‑Fi на даче", text: "Сеть Dacha_5G. Пароль — на наклейке роутера.", minutesAgo: 1500, blocked: true, picture: 0),
+                Sample(title: "Прочитать", text: "«Старик и море» — Эрнест Хемингуэй", minutesAgo: 2900, blocked: false, picture: 0),
+                Sample(title: "Закат у моря", text: "Лучшее место — пирс в конце пляжа, около 19:30.", minutesAgo: 4400, blocked: false, picture: 2),
+                Sample(title: "Врач", text: "Вторник, 10:30, кабинет 214. Взять результаты анализов.", minutesAgo: 7300, blocked: false, picture: 0)
+            ]
+        case "uk":
+            return [
+                Sample(title: "Список покупок", text: "Молоко, хліб, яйця, яблука, кава в зернах, оливкова олія", minutesAgo: 12, blocked: false, picture: 0),
+                Sample(title: "Поїздка в гори", text: "Перевірити авто, взяти теплі куртки, зарядку й термос. Виїзд о 7:00.", minutesAgo: 95, blocked: false, picture: 1),
+                Sample(title: "Ідеї на вихідні", text: "Прогулятися старим містом, зайти в нову кав’ярню біля парку, зателефонувати батькам.", minutesAgo: 300, blocked: false, picture: 0),
+                Sample(title: "Wi‑Fi на дачі", text: "Мережа Dacha_5G. Пароль — на наліпці роутера.", minutesAgo: 1500, blocked: true, picture: 0),
+                Sample(title: "Прочитати", text: "«Старий і море» — Ернест Гемінґвей", minutesAgo: 2900, blocked: false, picture: 0),
+                Sample(title: "Захід сонця біля моря", text: "Найкраще місце — пірс наприкінці пляжу, близько 19:30.", minutesAgo: 4400, blocked: false, picture: 2),
+                Sample(title: "Лікар", text: "Вівторок, 10:30, кабінет 214. Взяти результати аналізів.", minutesAgo: 7300, blocked: false, picture: 0)
+            ]
+        default:
+            return [
+                Sample(title: "Shopping list", text: "Milk, bread, eggs, apples, coffee beans, olive oil", minutesAgo: 12, blocked: false, picture: 0),
+                Sample(title: "Trip to the mountains", text: "Check the car, take warm jackets, a charger and a thermos. Leave at 7:00.", minutesAgo: 95, blocked: false, picture: 1),
+                Sample(title: "Weekend ideas", text: "Walk around the old town, try the new café by the park, call my parents.", minutesAgo: 300, blocked: false, picture: 0),
+                Sample(title: "Wi‑Fi at the cottage", text: "Network Dacha_5G. The password is on the router sticker.", minutesAgo: 1500, blocked: true, picture: 0),
+                Sample(title: "To read", text: "“The Old Man and the Sea” by Ernest Hemingway", minutesAgo: 2900, blocked: false, picture: 0),
+                Sample(title: "Sunset at the sea", text: "Best spot: the pier at the end of the beach, around 7:30 pm.", minutesAgo: 4400, blocked: false, picture: 2),
+                Sample(title: "Doctor", text: "Tuesday 10:30, room 214. Bring the test results.", minutesAgo: 7300, blocked: false, picture: 0)
+            ]
+        }
+    }
+
+    static var detailTitle: String { samples[1].title }
+
+    static var newNote: (title: String, text: String) {
+        switch language {
+        case "ru": return ("Сантехник", "На кухне капает кран. Спросить про пятницу после 18:00.")
+        case "uk": return ("Сантехнік", "На кухні капає кран. Запитати про п’ятницю після 18:00.")
+        default:   return ("Plumber", "The kitchen tap is dripping. Ask about Friday after 6 pm.")
+        }
+    }
+
+    static func seedIfRequested(into context: NSManagedObjectContext) {
+        guard isRequested else { return }
+        let request: NSFetchRequest<Notes> = Notes.fetchRequest()
+        (try? context.fetch(request))?.forEach { context.delete($0) }
+        for sample in samples {
+            let note = Notes(context: context)
+            note.name = sample.title
+            note.text = sample.text
+            note.block = sample.blocked
+            note.date = Date(timeIntervalSinceNow: -sample.minutesAgo * 60)
+            note.image = picture(sample.picture).flatMap { NoteStore.imageData($0) }
+        }
+        try? context.save()
+    }
+
+    // Opens the requested screen once, after the notes list has appeared.
+    static func showScreenIfRequested(from list: MainTableViewController) {
+        guard isRequested, !shown, let screen = screen else { return }
+        shown = true
+        switch screen {
+        case "detail":
+            if let row = list.notesArray.firstIndex(where: { $0.name == detailTitle }) {
+                let indexPath = IndexPath(row: row, section: 0)
+                list.tableView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+                list.performSegue(withIdentifier: "detailSegue", sender: nil)
+            }
+        case "search":
+            list.searchController.isActive = true
+            list.searchController.searchBar.text = searchQuery
+            list.updateSearchResults(for: list.searchController)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                list.searchController.searchBar.resignFirstResponder()
+            }
+        case "add":
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            if let addVC = storyboard.instantiateViewController(withIdentifier: "AddVC") as? AddViewController {
+                addVC.loadViewIfNeeded()
+                addVC.textField.text = newNote.title
+                addVC.textView.text = newNote.text
+                list.navigationController?.pushViewController(addVC, animated: false)
+            }
+        default:
+            break
+        }
+    }
+
+    // Simple drawn pictures, so the screenshots need no photo files.
+    private static func picture(_ kind: Int) -> UIImage? {
+        guard kind != 0 else { return nil }
+        let size = CGSize(width: 900, height: 600)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            let cg = ctx.cgContext
+            let space = CGColorSpaceCreateDeviceRGB()
+            let top = kind == 1 ? UIColor(red: 0.36, green: 0.62, blue: 0.93, alpha: 1) : UIColor(red: 0.98, green: 0.55, blue: 0.33, alpha: 1)
+            let bottom = kind == 1 ? UIColor(red: 0.80, green: 0.91, blue: 0.99, alpha: 1) : UIColor(red: 0.99, green: 0.84, blue: 0.55, alpha: 1)
+            if let gradient = CGGradient(colorsSpace: space, colors: [top.cgColor, bottom.cgColor] as CFArray, locations: [0, 1]) {
+                cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
+            }
+            if kind == 1 {
+                UIColor(white: 1, alpha: 0.9).setFill()
+                cg.fillEllipse(in: CGRect(x: 650, y: 80, width: 110, height: 110))
+                let far = UIBezierPath()
+                far.move(to: CGPoint(x: 0, y: 460)); far.addLine(to: CGPoint(x: 230, y: 210)); far.addLine(to: CGPoint(x: 420, y: 400))
+                far.addLine(to: CGPoint(x: 600, y: 180)); far.addLine(to: CGPoint(x: 900, y: 470)); far.addLine(to: CGPoint(x: 900, y: 600)); far.addLine(to: CGPoint(x: 0, y: 600)); far.close()
+                UIColor(red: 0.42, green: 0.50, blue: 0.62, alpha: 1).setFill(); far.fill()
+                let snow = UIBezierPath()
+                snow.move(to: CGPoint(x: 600, y: 180)); snow.addLine(to: CGPoint(x: 655, y: 233)); snow.addLine(to: CGPoint(x: 545, y: 245)); snow.close()
+                UIColor.white.setFill(); snow.fill()
+                let near = UIBezierPath()
+                near.move(to: CGPoint(x: 0, y: 520)); near.addQuadCurve(to: CGPoint(x: 900, y: 500), controlPoint: CGPoint(x: 450, y: 380))
+                near.addLine(to: CGPoint(x: 900, y: 600)); near.addLine(to: CGPoint(x: 0, y: 600)); near.close()
+                UIColor(red: 0.25, green: 0.55, blue: 0.33, alpha: 1).setFill(); near.fill()
+            } else {
+                UIColor(red: 1, green: 0.95, blue: 0.75, alpha: 1).setFill()
+                cg.fillEllipse(in: CGRect(x: 360, y: 250, width: 180, height: 180))
+                UIColor(red: 0.16, green: 0.36, blue: 0.56, alpha: 1).setFill()
+                cg.fill(CGRect(x: 0, y: 360, width: 900, height: 240))
+                UIColor(red: 1, green: 0.85, blue: 0.55, alpha: 0.7).setFill()
+                for i in 0..<5 {
+                    let w = CGFloat(160 - i * 25)
+                    cg.fill(CGRect(x: 450 - w / 2, y: CGFloat(385 + i * 30), width: w, height: 6))
+                }
+            }
+        }
+    }
+}
+#endif

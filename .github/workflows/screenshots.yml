@@ -1,0 +1,64 @@
+name: App Store screenshots
+
+# Takes App Store screenshots on the iOS Simulator (Debug build with demo notes)
+# and pushes them to the "screenshots" branch (not master, so Xcode Cloud is not triggered).
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/screenshots.yml', 'screenshots.trigger']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick simulator
+        run: |
+          xcrun simctl list devices available | grep -E "iPhone" | head -20
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone 16 Pro \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          echo "UDID=$UDID" >> $GITHUB_ENV
+          echo "Using $UDID"
+      - name: Build (Debug, simulator)
+        run: |
+          xcodebuild -project Snote.xcodeproj -scheme Snote -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -5
+      - name: Boot and install
+        run: |
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Snote.app
+      - name: Take screenshots
+        run: |
+          BID=a.v.kolpakov.gmail.com.SNoteFinal
+          mkdir -p out
+          for L in en ru uk; do
+            case $L in en) LOC=en_US;; ru) LOC=ru_RU;; uk) LOC=uk_UA;; esac
+            n=1
+            for S in list detail search add; do
+              xcrun simctl terminate "$UDID" $BID 2>/dev/null || true
+              xcrun simctl launch "$UDID" $BID -AppleLanguages "($L)" -AppleLocale $LOC -demoSeed -demoScreen $S
+              sleep 6
+              xcrun simctl io "$UDID" screenshot "out/${L}_${n}_${S}.png"
+              n=$((n+1))
+            done
+          done
+          ls -la out
+          sips -g pixelWidth -g pixelHeight out/en_1_list.png
+      - name: Push to screenshots branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan screenshots
+          git rm -rf --cached . > /dev/null
+          find . -mindepth 1 -maxdepth 1 ! -name out ! -name .git -exec rm -rf {} +
+          mv out/* . && rmdir out
+          git add *.png
+          git commit -m "Screenshots ${GITHUB_SHA::7}"
+          git push -f origin screenshots

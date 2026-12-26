@@ -68,6 +68,13 @@ class MainTableViewController: UITableViewController, NSFetchedResultsController
         }
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        #if DEBUG
+        DemoContent.showScreenIfRequested(from: self)
+        #endif
+    }
+
     // MARK: - Table view data source
 
     override func numberOfSections(in tableView: UITableView) -> Int {
