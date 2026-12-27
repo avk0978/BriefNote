@@ -8,6 +8,9 @@
 
 import UIKit
 
+// Nevod writes these diagnostics to its log; SNotes has no log, so they are dropped.
+private func nlog(_ msg: @autoclosure () -> String) {}
+
 
 class KeyboardViewController: UIInputViewController, SlavonicKeyboard {
 
