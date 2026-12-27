@@ -25,7 +25,8 @@ class NoteTableViewCell: UITableViewCell {
     }
 
     func applyChurchSlavonicFont(name: String?, text: String?) {
-        if let base = nameFont { nameCell.font = ChurchSlavonic.font(for: name, base: base) }
+        // A Church Slavonic note gets a Church Slavonic title too.
+        if let base = nameFont { nameCell.font = ChurchSlavonic.font(for: (name ?? "") + (text ?? ""), base: base) }
         if let base = textFont { textCell.font = ChurchSlavonic.font(for: text, base: base) }
     }
 

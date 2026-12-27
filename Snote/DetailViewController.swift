@@ -82,8 +82,12 @@ class DetailViewController: UIViewController, UIImagePickerControllerDelegate, U
             NoteStore.showAlert(NSLocalizedString("Could not save the original text", comment: "UCS keep error"), on: self)
             return
         }
-        if UCSConverter.looksLikeUCS(textField.text, minMatches: 1) { textField.text = UCSConverter.toUnicode(textField.text ?? "") }
-        if UCSConverter.looksLikeUCS(textView.text) { textView.text = UCSConverter.toUnicode(textView.text) }
+        // In 3.5 the title was typed in the same UCS font as the text: a UCS text converts its title too.
+        let bodyIsUCS = UCSConverter.looksLikeUCS(textView.text)
+        if bodyIsUCS || UCSConverter.looksLikeUCS(textField.text, minMatches: 1) {
+            textField.text = UCSConverter.toUnicode(textField.text ?? "")
+        }
+        if bodyIsUCS { textView.text = UCSConverter.toUnicode(textView.text) }
         fontFollower.update()
         imageLayout.update()
         saveTextNow()

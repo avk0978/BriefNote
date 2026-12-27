@@ -322,7 +322,8 @@ final class ChurchSlavonicFontFollower: NSObject {
 
     @objc func update() {
         if let field = textField {
-            let font = ChurchSlavonic.font(for: field.text, base: fieldFont)
+            // A Church Slavonic note gets a Church Slavonic title too.
+            let font = ChurchSlavonic.font(for: (field.text ?? "") + (textView?.text ?? ""), base: fieldFont)
             if field.font != font { field.font = font }
         }
         if let view = textView {
