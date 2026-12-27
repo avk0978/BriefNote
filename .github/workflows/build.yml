@@ -28,3 +28,7 @@ jobs:
       - name: Warnings summary
         if: always()
         run: grep -E "warning:|error:" build.log | sort -u | head -100 || true
+      - name: Errors as annotations (readable without login)
+        if: failure()
+        run: |
+          grep -E "error:|\*\* BUILD FAILED|The following build commands failed" -A3 build.log | sort -u | head -40 | while IFS= read -r l; do echo "::error::${l//%/%25}"; done || true
