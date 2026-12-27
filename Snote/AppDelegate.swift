@@ -306,6 +306,17 @@ final class ChurchSlavonicFontFollower: NSObject {
         super.init()
         textField.addTarget(self, action: #selector(update), for: .editingChanged)
         NotificationCenter.default.addObserver(self, selector: #selector(update), name: UITextView.textDidChangeNotification, object: textView)
+        // Title: away from the screen edge, and tall enough for Ponomar's marks above the letters.
+        textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 1))
+        textField.leftViewMode = .always
+        textField.rightView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 1))
+        textField.rightViewMode = .always
+        textField.constraints.filter { $0.firstAttribute == .height && $0.secondItem == nil }.forEach { $0.constant = max($0.constant, 40) }
+        // Body text starts at the same 16 pt (5 pt of it is the container's line padding).
+        var inset = textView.textContainerInset
+        inset.left = 11
+        inset.right = 11
+        textView.textContainerInset = inset
         update()
     }
 
@@ -731,12 +742,13 @@ enum UCSConverter {
 
     /// True if the text looks like UCS-encoded Church Slavonic: Cyrillic letters glued to digits or
     /// backslashes ("мо1й", "ст\ы1й"), and no real Church Slavonic Unicode yet.
-    static func looksLikeUCS(_ text: String?) -> Bool {
+    /// `minMatches`: 2 for a note body; 1 for a short title (titles often hold a single "ст\\го").
+    static func looksLikeUCS(_ text: String?, minMatches: Int = 2) -> Bool {
         guard let text = text, !text.isEmpty, !ChurchSlavonic.contains(text) else { return false }
         let pattern = "\\p{Cyrillic}[0-9\\\\]|[\\\\][\\p{Cyrillic}a-z]"
         guard let regex = try? NSRegularExpression(pattern: pattern) else { return false }
         let range = NSRange(text.startIndex..., in: text)
-        return regex.numberOfMatches(in: text, range: range) >= 2
+        return regex.numberOfMatches(in: text, range: range) >= minMatches
     }
 }
 

@@ -43,7 +43,7 @@ class DetailViewController: UIViewController, UIImagePickerControllerDelegate, U
 
     // "Тт" appears only for notes typed in the old UCS font encoding, or already converted ones.
     private func addChurchSlavonicButtonIfNeeded() {
-        let isUCS = UCSConverter.looksLikeUCS(textView.text) || UCSConverter.looksLikeUCS(textField.text)
+        let isUCS = UCSConverter.looksLikeUCS(textView.text) || UCSConverter.looksLikeUCS(textField.text, minMatches: 1)
         guard isUCS || UCSOriginals.original(of: note) != nil,
               let toolbar = view.firstSubview(of: UIToolbar.self), var items = toolbar.items else { return }
         let button = UIBarButtonItem(title: "Тт", style: .plain, target: self, action: #selector(churchSlavonicMenu(_:)))
@@ -57,7 +57,7 @@ class DetailViewController: UIViewController, UIImagePickerControllerDelegate, U
         let sheet = UIAlertController(title: NSLocalizedString("Church Slavonic text", comment: "UCS menu title"),
                                       message: NSLocalizedString("UCS explanation", comment: "UCS menu message"),
                                       preferredStyle: .actionSheet)
-        if UCSConverter.looksLikeUCS(textView.text) || UCSConverter.looksLikeUCS(textField.text) {
+        if UCSConverter.looksLikeUCS(textView.text) || UCSConverter.looksLikeUCS(textField.text, minMatches: 1) {
             sheet.addAction(UIAlertAction(title: NSLocalizedString("Convert to Unicode", comment: "UCS convert"), style: .default) { [weak self] _ in
                 self?.convertFromUCS()
             })
@@ -82,7 +82,7 @@ class DetailViewController: UIViewController, UIImagePickerControllerDelegate, U
             NoteStore.showAlert(NSLocalizedString("Could not save the original text", comment: "UCS keep error"), on: self)
             return
         }
-        if UCSConverter.looksLikeUCS(textField.text) { textField.text = UCSConverter.toUnicode(textField.text ?? "") }
+        if UCSConverter.looksLikeUCS(textField.text, minMatches: 1) { textField.text = UCSConverter.toUnicode(textField.text ?? "") }
         if UCSConverter.looksLikeUCS(textView.text) { textView.text = UCSConverter.toUnicode(textView.text) }
         fontFollower.update()
         imageLayout.update()
