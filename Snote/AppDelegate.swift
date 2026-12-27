@@ -12,7 +12,8 @@ import CoreData
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
+    // The window lives in SceneDelegate: iOS 27 refuses to launch an app built with
+    // the current SDK that does not adopt the UIScene life cycle.
 
     func application(_ application: UIApplication, willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         #if DEBUG
@@ -25,31 +26,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 
-    func applicationDidEnterBackground(_ application: UIApplication) {
-        saveContext()
-    }
-
     func applicationWillTerminate(_ application: UIApplication) {
         saveContext()
     }
 
     // MARK: - Home Screen quick action "Add a Note"
 
-    func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+    /// Shows the "add note" screen above whatever is on screen (for example an open note).
+    static func handle(_ shortcutItem: UIApplicationShortcutItem, in window: UIWindow?, completion: @escaping (Bool) -> Void) {
         guard shortcutItem.type == "AddNote", var top = window?.rootViewController else {
-            completionHandler(false)
+            completion(false)
             return
         }
-        // Present above whatever is on screen (for example an open note).
         while let presented = top.presentedViewController { top = presented }
         if top is AddPrevViewController {
-            completionHandler(true)
+            completion(true)
             return
         }
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let addVC = storyboard.instantiateViewController(withIdentifier: "AddPrevVC")
         top.present(addVC, animated: true) {
-            completionHandler(true)
+            completion(true)
         }
     }
 
@@ -77,6 +74,30 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         } catch {
             print("Could not save notes: \(error.localizedDescription)")
         }
+    }
+}
+
+// MARK: - Scene (the window; Main.storyboard is loaded through the scene manifest in Info.plist)
+
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        // Cold start from the Home Screen quick action: present once the storyboard UI is on screen.
+        if let item = connectionOptions.shortcutItem {
+            DispatchQueue.main.async { [weak self] in
+                AppDelegate.handle(item, in: self?.window) { _ in }
+            }
+        }
+    }
+
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        AppDelegate.handle(shortcutItem, in: window, completion: completionHandler)
+    }
+
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        (UIApplication.shared.delegate as? AppDelegate)?.saveContext()
     }
 }
 
