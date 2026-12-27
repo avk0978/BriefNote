@@ -479,3 +479,316 @@ enum DemoContent {
     }
 }
 #endif
+
+// MARK: - Old Church Slavonic texts (UCS font encoding → Unicode)
+
+// Up to 3.5 Church Slavonic was typed as Latin letters, digits and signs that only looked right
+// in a UCS-encoded font ("ГDи бж\е мо1й"). This converts such text to real Unicode, which the
+// Ponomar font shows and the SLKey keyboard edits.
+//
+// Mapping table: UcsToUnicode from "cuconverter-LO" (https://github.com/slavonic/cuconverter-LO).
+// Copyright (c) 2016 Aleksandr Andreev, Slavonic Computing Initiative. MIT License:
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+// associated documentation files (the "Software"), to deal in the Software without restriction,
+// including without limitation the rights to use, copy, modify, merge, publish, distribute,
+// sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions: The above copyright notice and this
+// permission notice shall be included in all copies or substantial portions of the Software.
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+// NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+enum UCSConverter {
+
+    // One UCS character → its Unicode text. Characters not listed stay as they are.
+    private static let table: [Character: String] = [
+        "\u{456}": "\u{456}\u{308}",
+        "\u{443}": "\u{A64B}",
+        "\u{21}": "\u{21}",
+        "\u{23}": "\u{486}",
+        "\u{24}": "\u{486}\u{301}",
+        "\u{25}": "\u{486}\u{300}",
+        "\u{26}": "\u{483}",
+        "\u{28}": "\u{28}",
+        "\u{29}": "\u{29}",
+        "\u{2A}": "\u{A673}",
+        "\u{2B}": "\u{2DE1}\u{487}",
+        "\u{2C}": "\u{2C}",
+        "\u{2D}": "\u{2D}",
+        "\u{2E}": "\u{2E}",
+        "\u{2F}": "\u{2F}",
+        "\u{30}": "\u{43E}\u{301}",
+        "\u{31}": "\u{301}",
+        "\u{32}": "\u{300}",
+        "\u{33}": "\u{486}",
+        "\u{34}": "\u{486}\u{301}",
+        "\u{35}": "\u{486}\u{300}",
+        "\u{36}": "\u{311}",
+        "\u{37}": "\u{483}",
+        "\u{38}": "\u{33E}",
+        "\u{39}": "\u{436}\u{483}",
+        "\u{3A}": "\u{3A}",
+        "\u{3B}": "\u{3B}",
+        "\u{3C}": "\u{2DEF}",
+        "\u{3D}": "\u{2DE9}\u{487}",
+        "\u{3E}": "\u{2DEC}\u{487}",
+        "\u{3F}": "\u{2DF1}\u{487}",
+        "\u{40}": "\u{300}",
+        "\u{41}": "\u{430}\u{300}",
+        "\u{42}": "\u{463}\u{311}",
+        "\u{43}": "\u{2DED}\u{487}",
+        "\u{44}": "\u{434}\u{2DED}\u{487}",
+        "\u{45}": "\u{435}\u{300}",
+        "\u{46}": "\u{472}",
+        "\u{47}": "\u{433}\u{483}",
+        "\u{48}": "\u{461}\u{301}",
+        "\u{49}": "\u{406}",
+        "\u{4A}": "\u{456}\u{300}",
+        "\u{4B}": "\u{A656}\u{486}",
+        "\u{4C}": "\u{43B}\u{2DE3}",
+        "\u{4D}": "\u{476}",
+        "\u{4E}": "\u{47A}\u{486}",
+        "\u{4F}": "\u{47A}",
+        "\u{50}": "\u{470}",
+        "\u{51}": "\u{47C}",
+        "\u{52}": "\u{440}\u{483}",
+        "\u{53}": "\u{467}\u{300}",
+        "\u{54}": "\u{47E}",
+        "\u{55}": "\u{41E}\u{443}",
+        "\u{56}": "\u{474}",
+        "\u{57}": "\u{460}",
+        "\u{58}": "\u{46E}",
+        "\u{59}": "\u{A64B}\u{300}",
+        "\u{5A}": "\u{466}",
+        "\u{5B}": "\u{5B}",
+        "\u{5C}": "\u{483}",
+        "\u{5D}": "\u{5D}",
+        "\u{5E}": "\u{311}",
+        "\u{5F}": "\u{33E}",
+        "\u{61}": "\u{430}\u{301}",
+        "\u{62}": "\u{2DEA}\u{487}",
+        "\u{63}": "\u{2DED}\u{487}",
+        "\u{64}": "\u{2DE3}",
+        "\u{65}": "\u{435}\u{301}",
+        "\u{66}": "\u{473}",
+        "\u{67}": "\u{2DE2}\u{487}",
+        "\u{68}": "\u{44B}\u{301}",
+        "\u{69}": "\u{456}",
+        "\u{6A}": "\u{456}\u{301}",
+        "\u{6B}": "\u{A657}\u{486}",
+        "\u{6C}": "\u{43B}\u{483}",
+        "\u{6D}": "\u{477}",
+        "\u{6E}": "\u{47B}\u{486}",
+        "\u{6F}": "\u{47B}",
+        "\u{70}": "\u{471}",
+        "\u{71}": "\u{47D}",
+        "\u{72}": "\u{440}\u{2DED}\u{487}",
+        "\u{73}": "\u{467}\u{301}",
+        "\u{74}": "\u{47F}",
+        "\u{75}": "\u{1C82}\u{443}",
+        "\u{76}": "\u{475}",
+        "\u{77}": "\u{461}",
+        "\u{78}": "\u{46F}",
+        "\u{79}": "\u{A64B}\u{301}",
+        "\u{7A}": "\u{467}",
+        "\u{7B}": "\u{A64B}\u{311}",
+        "\u{7C}": "\u{467}\u{486}\u{300}",
+        "\u{7D}": "\u{438}\u{483}",
+        "\u{7E}": "\u{301}",
+        "\u{402}": "\u{475}\u{301}",
+        "\u{403}": "\u{410}\u{486}\u{301}",
+        "\u{201A}": "\u{201A}",
+        "\u{453}": "\u{430}\u{486}\u{301}",
+        "\u{201E}": "\u{201E}",
+        "\u{2026}": "\u{46F}\u{483}",
+        "\u{2020}": "\u{430}\u{311}",
+        "\u{2021}": "\u{456}\u{311}",
+        "\u{20AC}": "\u{2DE5}",
+        "\u{2030}": "\u{467}\u{311}",
+        "\u{409}": "\u{466}\u{486}",
+        "\u{2039}": "\u{456}\u{483}",
+        "\u{40A}": "\u{460}\u{486}",
+        "\u{40C}": "\u{41E}\u{443}\u{486}\u{301}",
+        "\u{40B}": "\u{A656}\u{486}\u{301}",
+        "\u{40F}": "\u{47A}\u{486}\u{301}",
+        "\u{452}": "\u{475}\u{2DE2}\u{487}",
+        "\u{2018}": "\u{2018}",
+        "\u{2019}": "\u{2019}",
+        "\u{201C}": "\u{201C}",
+        "\u{201D}": "\u{201D}",
+        "\u{2022}": "\u{2DE4}",
+        "\u{2013}": "\u{2013}",
+        "\u{2014}": "\u{2014}",
+        "\u{2122}": "\u{442}\u{483}",
+        "\u{459}": "\u{467}\u{486}",
+        "\u{203A}": "\u{475}\u{311}",
+        "\u{45A}": "\u{461}\u{486}",
+        "\u{45C}": "\u{1C82}\u{443}\u{486}\u{301}",
+        "\u{45B}": "\u{A657}\u{486}\u{301}",
+        "\u{45F}": "\u{47B}\u{486}\u{301}",
+        "\u{40E}": "\u{41E}\u{443}\u{486}",
+        "\u{45E}": "\u{1C82}\u{443}\u{486}",
+        "\u{408}": "\u{406}\u{486}\u{301}",
+        "\u{A4}": "\u{482}",
+        "\u{490}": "\u{410}\u{486}",
+        "\u{A6}": "\u{445}\u{483}",
+        "\u{A7}": "\u{447}\u{483}",
+        "\u{401}": "\u{463}\u{300}",
+        "\u{A9}": "\u{441}\u{483}",
+        "\u{AB}": "\u{AB}",
+        "\u{AC}": "\u{AC}",
+        "\u{AE}": "\u{440}\u{2DE3}",
+        "\u{407}": "\u{406}\u{486}",
+        "\u{B0}": "\u{A67E}",
+        "\u{B1}": "\u{A657}\u{486}\u{300}",
+        "\u{406}": "\u{406}",
+        "\u{491}": "\u{430}\u{486}",
+        "\u{B5}": "\u{443}",
+        "\u{B6}": "\u{B6}",
+        "\u{B7}": "\u{B7}",
+        "\u{451}": "\u{463}\u{301}",
+        "\u{2116}": "\u{430}\u{483}",
+        "\u{454}": "\u{454}",
+        "\u{BB}": "\u{BB}",
+        "\u{458}": "\u{456}\u{486}\u{301}",
+        "\u{405}": "\u{405}",
+        "\u{455}": "\u{455}",
+        "\u{457}": "\u{456}\u{486}",
+        "\u{410}": "\u{410}",
+        "\u{411}": "\u{411}",
+        "\u{412}": "\u{412}",
+        "\u{413}": "\u{413}",
+        "\u{414}": "\u{414}",
+        "\u{415}": "\u{415}",
+        "\u{416}": "\u{416}",
+        "\u{417}": "\u{417}",
+        "\u{418}": "\u{418}",
+        "\u{419}": "\u{419}",
+        "\u{41A}": "\u{41A}",
+        "\u{41B}": "\u{41B}",
+        "\u{41C}": "\u{41C}",
+        "\u{41D}": "\u{41D}",
+        "\u{41E}": "\u{41E}",
+        "\u{41F}": "\u{41F}",
+        "\u{420}": "\u{420}",
+        "\u{421}": "\u{421}",
+        "\u{422}": "\u{422}",
+        "\u{423}": "\u{423}",
+        "\u{424}": "\u{424}",
+        "\u{425}": "\u{425}",
+        "\u{426}": "\u{426}",
+        "\u{427}": "\u{427}",
+        "\u{428}": "\u{428}",
+        "\u{429}": "\u{429}",
+        "\u{42A}": "\u{42A}",
+        "\u{42B}": "\u{42B}",
+        "\u{42C}": "\u{42C}",
+        "\u{42D}": "\u{462}",
+        "\u{42E}": "\u{42E}",
+        "\u{42F}": "\u{A656}",
+        "\u{430}": "\u{430}",
+        "\u{431}": "\u{431}",
+        "\u{432}": "\u{432}",
+        "\u{433}": "\u{433}",
+        "\u{434}": "\u{434}",
+        "\u{435}": "\u{435}",
+        "\u{436}": "\u{436}",
+        "\u{437}": "\u{437}",
+        "\u{438}": "\u{438}",
+        "\u{439}": "\u{439}",
+        "\u{43A}": "\u{43A}",
+        "\u{43B}": "\u{43B}",
+        "\u{43C}": "\u{43C}",
+        "\u{43D}": "\u{43D}",
+        "\u{43E}": "\u{43E}",
+        "\u{43F}": "\u{43F}",
+        "\u{440}": "\u{440}",
+        "\u{441}": "\u{441}",
+        "\u{442}": "\u{442}",
+        "\u{444}": "\u{444}",
+        "\u{445}": "\u{445}",
+        "\u{446}": "\u{446}",
+        "\u{447}": "\u{447}",
+        "\u{448}": "\u{448}",
+        "\u{449}": "\u{449}",
+        "\u{44A}": "\u{44A}",
+        "\u{44B}": "\u{44B}",
+        "\u{44C}": "\u{44C}",
+        "\u{44D}": "\u{463}",
+        "\u{44E}": "\u{44E}",
+        "\u{44F}": "\u{A657}",
+    ]
+
+    static func toUnicode(_ text: String) -> String {
+        var result = ""
+        result.reserveCapacity(text.count * 2)
+        for ch in text {
+            if let mapped = table[ch] { result += mapped } else { result.append(ch) }
+        }
+        return result
+    }
+
+    /// True if the text looks like UCS-encoded Church Slavonic: Cyrillic letters glued to digits or
+    /// backslashes ("мо1й", "ст\ы1й"), and no real Church Slavonic Unicode yet.
+    static func looksLikeUCS(_ text: String?) -> Bool {
+        guard let text = text, !text.isEmpty, !ChurchSlavonic.contains(text) else { return false }
+        let pattern = "\\p{Cyrillic}[0-9\\\\]|[\\\\][\\p{Cyrillic}a-z]"
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return false }
+        let range = NSRange(text.startIndex..., in: text)
+        return regex.numberOfMatches(in: text, range: range) >= 2
+    }
+}
+
+/// The text of a note before conversion, kept in a separate file next to the notes database
+/// (the database and its schema are not touched). Never deleted by the app.
+enum UCSOriginals {
+
+    private static var fileURL: URL {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return dir.appendingPathComponent("ucs-originals.json")
+    }
+
+    private static func load() -> [String: [String: String]] {
+        guard let data = try? Data(contentsOf: fileURL),
+              let dict = try? JSONSerialization.jsonObject(with: data) as? [String: [String: String]] else { return [:] }
+        return dict
+    }
+
+    private static func key(_ note: Notes) -> String {
+        return note.objectID.uriRepresentation().absoluteString
+    }
+
+    static func original(of note: Notes) -> (name: String, text: String)? {
+        guard let entry = load()[key(note)] else { return nil }
+        return (entry["name"] ?? "", entry["text"] ?? "")
+    }
+
+    /// Keeps the first original: converting twice never overwrites it.
+    @discardableResult
+    static func keep(name: String?, text: String?, of note: Notes) -> Bool {
+        var dict = load()
+        if dict[key(note)] != nil { return true }
+        dict[key(note)] = ["name": name ?? "", "text": text ?? "",
+                           "saved": ISO8601DateFormatter().string(from: Date())]
+        do {
+            let data = try JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted, .sortedKeys])
+            try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: fileURL, options: .atomic)
+            return true
+        } catch {
+            return false
+        }
+    }
+}
+
+extension UIView {
+    /// The first view of the given type in this view's subtree (depth-first).
+    func firstSubview<T: UIView>(of type: T.Type) -> T? {
+        for sub in subviews {
+            if let match = sub as? T { return match }
+            if let match = sub.firstSubview(of: type) { return match }
+        }
+        return nil
+    }
+}

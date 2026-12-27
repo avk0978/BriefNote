@@ -18,3 +18,9 @@
 "Share" = "Share";
 "Saved to Photos" = "Saved to Photos";
 "Could not save the photo" = "Could not save the photo";
+
+"Church Slavonic text" = "Church Slavonic text";
+"UCS explanation" = "This note was typed in the old Church Slavonic font encoding (UCS). Converting it to Unicode makes it readable with the SNotes keyboard and font. The original text is kept and can be restored.";
+"Convert to Unicode" = "Convert to Unicode";
+"Restore the original text" = "Restore the original text";
+"Could not save the original text" = "Could not save the original text. The note was not converted.";

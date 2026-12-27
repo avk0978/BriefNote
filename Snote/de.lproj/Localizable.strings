@@ -18,3 +18,9 @@
 "Share" = "Teilen";
 "Saved to Photos" = "In Fotos gesichert";
 "Could not save the photo" = "Foto konnte nicht gesichert werden";
+
+"Church Slavonic text" = "Kirchenslawischer Text";
+"UCS explanation" = "Diese Notiz wurde in der alten kirchenslawischen Schriftkodierung (UCS) geschrieben. Nach der Umwandlung in Unicode ist sie mit der Tastatur und Schrift von SNotes lesbar und bearbeitbar. Der ursprüngliche Text bleibt erhalten und kann wiederhergestellt werden.";
+"Convert to Unicode" = "In Unicode umwandeln";
+"Restore the original text" = "Ursprünglichen Text wiederherstellen";
+"Could not save the original text" = "Der ursprüngliche Text konnte nicht gespeichert werden. Die Notiz wurde nicht umgewandelt.";

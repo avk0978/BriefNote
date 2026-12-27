@@ -18,3 +18,9 @@
 "Share" = "Paylaş";
 "Saved to Photos" = "Fotoğraflar'a kaydedildi";
 "Could not save the photo" = "Fotoğraf kaydedilemedi";
+
+"Church Slavonic text" = "Kilise Slavcası metin";
+"UCS explanation" = "Bu not eski Kilise Slavcası yazı tipi kodlamasıyla (UCS) yazılmış. Unicode'a dönüştürüldüğünde SNotes klavyesi ve yazı tipiyle okunabilir ve düzenlenebilir. Orijinal metin saklanır ve geri yüklenebilir.";
+"Convert to Unicode" = "Unicode'a dönüştür";
+"Restore the original text" = "Orijinal metni geri yükle";
+"Could not save the original text" = "Orijinal metin kaydedilemedi. Not dönüştürülmedi.";

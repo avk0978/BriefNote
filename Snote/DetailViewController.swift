@@ -36,6 +36,64 @@ class DetailViewController: UIViewController, UIImagePickerControllerDelegate, U
         imageLayout = NoteImageLayout(imageView: imageView, textView: textView, owner: self)
         imageLayout.image = NoteStore.photo(from: note.image)
         fontFollower = ChurchSlavonicFontFollower(textField: textField, textView: textView)
+        addChurchSlavonicButtonIfNeeded()
+    }
+
+    // MARK: - Old Church Slavonic text (UCS) → Unicode
+
+    // "Тт" appears only for notes typed in the old UCS font encoding, or already converted ones.
+    private func addChurchSlavonicButtonIfNeeded() {
+        let isUCS = UCSConverter.looksLikeUCS(textView.text) || UCSConverter.looksLikeUCS(textField.text)
+        guard isUCS || UCSOriginals.original(of: note) != nil,
+              let toolbar = view.firstSubview(of: UIToolbar.self), var items = toolbar.items else { return }
+        let button = UIBarButtonItem(title: "Тт", style: .plain, target: self, action: #selector(churchSlavonicMenu(_:)))
+        button.accessibilityLabel = NSLocalizedString("Church Slavonic text", comment: "UCS menu title")
+        let position = min(3, items.count)   // after the keyboard button
+        items.insert(contentsOf: [UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil), button], at: position)
+        toolbar.setItems(items, animated: false)
+    }
+
+    @objc private func churchSlavonicMenu(_ sender: UIBarButtonItem) {
+        let sheet = UIAlertController(title: NSLocalizedString("Church Slavonic text", comment: "UCS menu title"),
+                                      message: NSLocalizedString("UCS explanation", comment: "UCS menu message"),
+                                      preferredStyle: .actionSheet)
+        if UCSConverter.looksLikeUCS(textView.text) || UCSConverter.looksLikeUCS(textField.text) {
+            sheet.addAction(UIAlertAction(title: NSLocalizedString("Convert to Unicode", comment: "UCS convert"), style: .default) { [weak self] _ in
+                self?.convertFromUCS()
+            })
+        }
+        if let original = UCSOriginals.original(of: note) {
+            sheet.addAction(UIAlertAction(title: NSLocalizedString("Restore the original text", comment: "UCS restore"), style: .default) { [weak self] _ in
+                guard let self = self else { return }
+                self.textField.text = original.name
+                self.textView.text = original.text
+                self.fontFollower.update()
+                self.saveTextNow()
+            })
+        }
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Cancel"), style: .cancel))
+        sheet.popoverPresentationController?.barButtonItem = sender
+        present(sheet, animated: true)
+    }
+
+    private func convertFromUCS() {
+        // Keep the text as it is stored now; without a saved original nothing is converted.
+        guard UCSOriginals.keep(name: note.name, text: note.text, of: note) else {
+            NoteStore.showAlert(NSLocalizedString("Could not save the original text", comment: "UCS keep error"), on: self)
+            return
+        }
+        if UCSConverter.looksLikeUCS(textField.text) { textField.text = UCSConverter.toUnicode(textField.text ?? "") }
+        if UCSConverter.looksLikeUCS(textView.text) { textView.text = UCSConverter.toUnicode(textView.text) }
+        fontFollower.update()
+        imageLayout.update()
+        saveTextNow()
+    }
+
+    // Converting / restoring is saved at once (the photo is saved by "+" as before).
+    private func saveTextNow() {
+        note.name = textField.text
+        note.text = textView.text
+        delegate?.saveNote(note)
     }
 
     override func viewDidLayoutSubviews() {

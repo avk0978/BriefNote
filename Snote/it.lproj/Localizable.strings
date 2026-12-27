@@ -18,3 +18,9 @@
 "Share" = "Condividi";
 "Saved to Photos" = "Salvata in Foto";
 "Could not save the photo" = "Impossibile salvare la foto";
+
+"Church Slavonic text" = "Testo in slavo ecclesiastico";
+"UCS explanation" = "Questa nota è stata scritta con la vecchia codifica dei caratteri slavi ecclesiastici (UCS). Convertita in Unicode, si legge e si modifica con la tastiera e il carattere di SNotes. Il testo originale viene conservato e può essere ripristinato.";
+"Convert to Unicode" = "Converti in Unicode";
+"Restore the original text" = "Ripristina il testo originale";
+"Could not save the original text" = "Impossibile salvare il testo originale. La nota non è stata convertita.";
