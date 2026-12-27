@@ -149,7 +149,7 @@ class MainTableViewController: UITableViewController, NSFetchedResultsController
             message += text
         }
         var items: [Any] = [message]
-        if let data = note.image, let image = UIImage(data: data) {
+        if let image = NoteStore.photo(from: note.image) {
             items.append(image)
         }
         let activityController = UIActivityViewController(activityItems: items, applicationActivities: nil)

@@ -110,6 +110,38 @@ enum NoteStore {
         return image.jpegData(compressionQuality: 0.85)
     }
 
+    /// The note's photo, or nil if there is none. Versions up to 3.5 saved the grey camera
+    /// placeholder ("Photo" asset) as the image of every note without a photo; it is not shown.
+    /// The stored data is left untouched.
+    static func photo(from data: Data?) -> UIImage? {
+        guard let data = data, let image = UIImage(data: data) else { return nil }
+        return isLegacyPlaceholder(image) ? nil : image
+    }
+
+    private static func isLegacyPlaceholder(_ image: UIImage) -> Bool {
+        guard let cg = image.cgImage, cg.width == cg.height, [95, 190, 285].contains(cg.width) else { return false }
+        let scale = CGFloat(cg.width) / 95
+        guard let asset = UIImage(named: "Photo", in: nil, compatibleWith: UITraitCollection(displayScale: scale))?.cgImage,
+              let a = thumbnailPixels(cg), let b = thumbnailPixels(asset) else { return false }
+        var diff = 0
+        for i in 0..<a.count { diff += abs(Int(a[i]) - Int(b[i])) }
+        return diff / a.count < 8   // average difference per channel, out of 255
+    }
+
+    private static func thumbnailPixels(_ image: CGImage) -> [UInt8]? {
+        let side = 16
+        var pixels = [UInt8](repeating: 0, count: side * side * 4)
+        let drawn: Bool = pixels.withUnsafeMutableBytes { buffer in
+            guard let ctx = CGContext(data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8,
+                                      bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            ctx.interpolationQuality = .medium
+            ctx.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
+            return true
+        }
+        return drawn ? pixels : nil
+    }
+
     // Saves a new note. Returns false (and shows an alert) if the note is empty or could not be saved.
     @discardableResult
     static func saveNewNote(title: String?, text: String?, image: UIImage?, from viewController: UIViewController) -> Bool {
@@ -213,12 +245,13 @@ final class NoteImageLayout: NSObject {
         if height > maxHeight { height = maxHeight; width = height * ratio }
 
         let inset = textView.textContainerInset
-        let frame = CGRect(x: textView.bounds.width - inset.right - width, y: inset.top, width: width, height: height)
+        // Top-left corner.
+        let frame = CGRect(x: inset.left, y: inset.top, width: width, height: height)
         imageView.frame = frame
         imageView.isHidden = false
         // Exclusion paths are in text-container coordinates (offset by the container inset).
         let gap: CGFloat = 8
-        let excluded = CGRect(x: frame.minX - inset.left - gap, y: 0, width: width + gap + inset.right + 20, height: height + gap / 2)
+        let excluded = CGRect(x: 0, y: 0, width: width + gap, height: height + gap / 2)
         // UIBezierPath compares by identity, so compare the rectangle to avoid needless re-layout.
         if textView.textContainer.exclusionPaths.first?.bounds != excluded || textView.textContainer.exclusionPaths.count != 1 {
             textView.textContainer.exclusionPaths = [UIBezierPath(rect: excluded)]

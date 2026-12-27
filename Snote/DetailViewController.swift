@@ -34,7 +34,7 @@ class DetailViewController: UIViewController, UIImagePickerControllerDelegate, U
         textView.text = note.text
         KeyboardFollower.observe(self, show: #selector(kbDidShow), hide: #selector(kbDidHide))
         imageLayout = NoteImageLayout(imageView: imageView, textView: textView, owner: self)
-        imageLayout.image = note.image.flatMap { UIImage(data: $0) }
+        imageLayout.image = NoteStore.photo(from: note.image)
         fontFollower = ChurchSlavonicFontFollower(textField: textField, textView: textView)
     }
 
