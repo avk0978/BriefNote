@@ -102,10 +102,10 @@ class ImageViewController: UIViewController, UIScrollViewDelegate {
 
     @objc private func saveTapped() {
         guard let image = image else { return }
-        UIImageWriteToSavedPhotosAlbum(image, self, #selector(image(_:didFinishSavingWithError:contextInfo:)), nil)
+        UIImageWriteToSavedPhotosAlbum(image, self, #selector(photoSaved(_:didFinishSavingWithError:contextInfo:)), nil)
     }
 
-    @objc private func image(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
+    @objc private func photoSaved(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
         let message = error == nil
             ? NSLocalizedString("Saved to Photos", comment: "Photo saved")
             : NSLocalizedString("Could not save the photo", comment: "Photo save error")
