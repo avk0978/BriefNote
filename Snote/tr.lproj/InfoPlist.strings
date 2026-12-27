@@ -4,3 +4,4 @@
 "NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
 "NSCameraUsageDescription" = "Kamera, fotoğraf çekip bir nota eklemek için kullanılır.";
 "NSPhotoLibraryUsageDescription" = "Fotoğraflarınız, bir nota resim eklemek için kullanılır.";
+"NSPhotoLibraryAddUsageDescription" = "Fotoğraflar, bir notun resmini arşivinize kaydetmek için kullanılır.";

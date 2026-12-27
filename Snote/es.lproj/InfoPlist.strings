@@ -4,3 +4,4 @@
 "NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
 "NSCameraUsageDescription" = "La cámara se usa para hacer una foto y adjuntarla a una nota.";
 "NSPhotoLibraryUsageDescription" = "Tus fotos se usan para adjuntar una imagen a una nota.";
+"NSPhotoLibraryAddUsageDescription" = "Fotos se usa para guardar la imagen de una nota en tu fototeca.";

@@ -4,3 +4,4 @@
 "NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
 "NSCameraUsageDescription" = "The camera is used to take a photo and attach it to a note.";
 "NSPhotoLibraryUsageDescription" = "Your photos are used to attach a picture to a note.";
+"NSPhotoLibraryAddUsageDescription" = "Photos are used to save a note's picture to your library.";

@@ -21,7 +21,40 @@
 		8AF383FD1FD5D9B3008C5F91 /* MainTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF383FC1FD5D9B3008C5F91 /* MainTableViewController.swift */; };
 		8AF383FF1FD68038008C5F91 /* NoteTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF383FE1FD68038008C5F91 /* NoteTableViewCell.swift */; };
 		8ABE00000000000000000301 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8ABE00000000000000000300 /* PrivacyInfo.xcprivacy */; };
+		8ACE00000000000000000100 /* KeyControler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000200 /* KeyControler.swift */; };
+		8ACE00000000000000000101 /* KeyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000201 /* KeyModel.swift */; };
+		8ACE00000000000000000102 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000202 /* KeyboardViewController.swift */; };
+		8ACE00000000000000000103 /* Keys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000203 /* Keys.swift */; };
+		8ACE00000000000000000110 /* Ponomar-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000210 /* Ponomar-Regular.ttf */; };
+		8ACE00000000000000000111 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000211 /* Assets.xcassets */; };
+		8ACE00000000000000000112 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000212 /* PrivacyInfo.xcprivacy */; };
+		8ACE00000000000000000113 /* SLKey.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000220 /* SLKey.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8ACE00000000000000000114 /* Ponomar-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8ACE00000000000000000214 /* Ponomar-Regular.ttf */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8ACE00000000000000000300 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8AF383DC1FD5D84E008C5F91 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8ACE00000000000000000400;
+			remoteInfo = SLKey;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8ACE00000000000000000310 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8ACE00000000000000000113 /* SLKey.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		8A4EB8A41FDAF22700D0FFFF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Main.strings; sourceTree = "<group>"; };
@@ -58,10 +91,27 @@
 		8ABE00000000000000000206 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		8ABE00000000000000000207 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		8ABE00000000000000000300 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8ACE00000000000000000200 /* KeyControler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyControler.swift; sourceTree = "<group>"; };
+		8ACE00000000000000000201 /* KeyModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyModel.swift; sourceTree = "<group>"; };
+		8ACE00000000000000000202 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		8ACE00000000000000000203 /* Keys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keys.swift; sourceTree = "<group>"; };
+		8ACE00000000000000000210 /* Ponomar-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Ponomar-Regular.ttf"; sourceTree = "<group>"; };
+		8ACE00000000000000000211 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8ACE00000000000000000212 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8ACE00000000000000000213 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8ACE00000000000000000214 /* Ponomar-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Ponomar-Regular.ttf"; sourceTree = "<group>"; };
+		8ACE00000000000000000220 /* SLKey.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SLKey.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		8AF383E11FD5D84E008C5F91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8ACE00000000000000000330 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -82,6 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				8AF383E61FD5D84E008C5F91 /* Snote */,
+				8ACE00000000000000000340 /* SLKey */,
 				8AF383E51FD5D84E008C5F91 /* Products */,
 				8A5F1A451FECE75600572C27 /* Frameworks */,
 			);
@@ -91,6 +142,7 @@
 			isa = PBXGroup;
 			children = (
 				8AF383E41FD5D84E008C5F91 /* Snote.app */,
+				8ACE00000000000000000220 /* SLKey.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -114,8 +166,24 @@
 				8AF383EE1FD5D84E008C5F91 /* Snote.xcdatamodeld */,
 				8A5F1A441FECE72300572C27 /* Snote.entitlements */,
 				8ABE00000000000000000300 /* PrivacyInfo.xcprivacy */,
+				8ACE00000000000000000214 /* Ponomar-Regular.ttf */,
 			);
 			path = Snote;
+			sourceTree = "<group>";
+		};
+		8ACE00000000000000000340 /* SLKey */ = {
+			isa = PBXGroup;
+			children = (
+				8ACE00000000000000000200 /* KeyControler.swift */,
+				8ACE00000000000000000201 /* KeyModel.swift */,
+				8ACE00000000000000000202 /* KeyboardViewController.swift */,
+				8ACE00000000000000000203 /* Keys.swift */,
+				8ACE00000000000000000210 /* Ponomar-Regular.ttf */,
+				8ACE00000000000000000211 /* Assets.xcassets */,
+				8ACE00000000000000000212 /* PrivacyInfo.xcprivacy */,
+				8ACE00000000000000000213 /* Info.plist */,
+			);
+			path = SLKey;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -128,15 +196,34 @@
 				8AF383E01FD5D84E008C5F91 /* Sources */,
 				8AF383E11FD5D84E008C5F91 /* Frameworks */,
 				8AF383E21FD5D84E008C5F91 /* Resources */,
+				8ACE00000000000000000310 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8ACE00000000000000000320 /* PBXTargetDependency */,
 			);
 			name = Snote;
 			productName = Snote;
 			productReference = 8AF383E41FD5D84E008C5F91 /* Snote.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8ACE00000000000000000400 /* SLKey */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8ACE00000000000000000410 /* Build configuration list for PBXNativeTarget "SLKey" */;
+			buildPhases = (
+				8ACE00000000000000000420 /* Sources */,
+				8ACE00000000000000000330 /* Frameworks */,
+				8ACE00000000000000000430 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SLKey;
+			productName = SLKey;
+			productReference = 8ACE00000000000000000220 /* SLKey.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -148,6 +235,10 @@
 				LastUpgradeCheck = 1600;
 				ORGANIZATIONNAME = "Andrey Kolpakov";
 				TargetAttributes = {
+					8ACE00000000000000000400 = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
 					8AF383E31FD5D84E008C5F91 = {
 						CreatedOnToolsVersion = 9.1;
 						LastSwiftMigration = 1000;
@@ -184,6 +275,7 @@
 			projectRoot = "";
 			targets = (
 				8AF383E31FD5D84E008C5F91 /* Snote */,
+				8ACE00000000000000000400 /* SLKey */,
 			);
 		};
 /* End PBXProject section */
@@ -199,6 +291,17 @@
 				8AF383ED1FD5D84E008C5F91 /* Main.storyboard in Resources */,
 				8A5519411FE52DAC00F5799E /* InfoPlist.strings in Resources */,
 				8ABE00000000000000000301 /* PrivacyInfo.xcprivacy in Resources */,
+				8ACE00000000000000000114 /* Ponomar-Regular.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8ACE00000000000000000430 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8ACE00000000000000000110 /* Ponomar-Regular.ttf in Resources */,
+				8ACE00000000000000000111 /* Assets.xcassets in Resources */,
+				8ACE00000000000000000112 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -220,7 +323,26 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8ACE00000000000000000420 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8ACE00000000000000000100 /* KeyControler.swift in Sources */,
+				8ACE00000000000000000101 /* KeyModel.swift in Sources */,
+				8ACE00000000000000000102 /* KeyboardViewController.swift in Sources */,
+				8ACE00000000000000000103 /* Keys.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8ACE00000000000000000320 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8ACE00000000000000000400 /* SLKey */;
+			targetProxy = 8ACE00000000000000000300 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		8A4EB8B51FDAF68C00D0FFFF /* Localizable.strings */ = {
@@ -426,6 +548,44 @@
 			};
 			name = Release;
 		};
+		8ACE00000000000000000411 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = EHL866FYNR;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SLKey/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SLKey;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 3.6;
+				PRODUCT_BUNDLE_IDENTIFIER = a.v.kolpakov.gmail.com.SNoteFinal.SLKey;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8ACE00000000000000000412 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = EHL866FYNR;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SLKey/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SLKey;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 3.6;
+				PRODUCT_BUNDLE_IDENTIFIER = a.v.kolpakov.gmail.com.SNoteFinal.SLKey;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -443,6 +603,15 @@
 			buildConfigurations = (
 				8AF383FA1FD5D84E008C5F91 /* Debug */,
 				8AF383FB1FD5D84E008C5F91 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8ACE00000000000000000410 /* Build configuration list for PBXNativeTarget "SLKey" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8ACE00000000000000000411 /* Debug */,
+				8ACE00000000000000000412 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

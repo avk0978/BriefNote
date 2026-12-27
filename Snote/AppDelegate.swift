@@ -141,6 +141,132 @@ enum KeyboardFollower {
     }
 }
 
+// Note editor photo: a thumbnail in the top-right corner of the text (about 15% of the screen),
+// the text flows around it. No photo: the text uses the whole area. Tap opens the full-screen viewer.
+final class NoteImageLayout: NSObject {
+
+    private let imageView: UIImageView
+    private weak var textView: UITextView?
+    private weak var owner: UIViewController?
+
+    init(imageView: UIImageView, textView: UITextView, owner: UIViewController) {
+        self.imageView = imageView
+        self.textView = textView
+        self.owner = owner
+        super.init()
+        // Take the photo out of the storyboard stack: the text area then fills the screen.
+        imageView.removeFromSuperview()
+        imageView.removeConstraints(imageView.constraints)
+        imageView.gestureRecognizers?.forEach { imageView.removeGestureRecognizer($0) }
+        imageView.translatesAutoresizingMaskIntoConstraints = true
+        imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
+        imageView.layer.cornerRadius = 8
+        imageView.isUserInteractionEnabled = true
+        imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(openFullScreen)))
+        textView.addSubview(imageView)
+        update()
+    }
+
+    var image: UIImage? {
+        get { return imageView.image }
+        set { imageView.image = newValue; update() }
+    }
+
+    // Call from viewDidLayoutSubviews (sizes are known only after layout).
+    func update() {
+        guard let textView = textView else { return }
+        guard let image = imageView.image, image.size.width > 0, image.size.height > 0,
+              textView.bounds.width > 0 else {
+            imageView.isHidden = true
+            if !textView.textContainer.exclusionPaths.isEmpty { textView.textContainer.exclusionPaths = [] }
+            return
+        }
+        let screen = owner?.view.bounds.size ?? UIScreen.main.bounds.size
+        let ratio = image.size.width / image.size.height
+        var width = (screen.width * screen.height * 0.15 * ratio).squareRoot()
+        var height = width / ratio
+        let maxWidth = textView.bounds.width * 0.55
+        let maxHeight = screen.height * 0.35
+        if width > maxWidth { width = maxWidth; height = width / ratio }
+        if height > maxHeight { height = maxHeight; width = height * ratio }
+
+        let inset = textView.textContainerInset
+        let frame = CGRect(x: textView.bounds.width - inset.right - width, y: inset.top, width: width, height: height)
+        imageView.frame = frame
+        imageView.isHidden = false
+        // Exclusion paths are in text-container coordinates (offset by the container inset).
+        let gap: CGFloat = 8
+        let excluded = CGRect(x: frame.minX - inset.left - gap, y: 0, width: width + gap + inset.right + 20, height: height + gap / 2)
+        // UIBezierPath compares by identity, so compare the rectangle to avoid needless re-layout.
+        if textView.textContainer.exclusionPaths.first?.bounds != excluded || textView.textContainer.exclusionPaths.count != 1 {
+            textView.textContainer.exclusionPaths = [UIBezierPath(rect: excluded)]
+        }
+    }
+
+    @objc private func openFullScreen() {
+        guard let image = imageView.image, let owner = owner else { return }
+        let storyboard = owner.storyboard ?? UIStoryboard(name: "Main", bundle: nil)
+        guard let vc = storyboard.instantiateViewController(withIdentifier: "ImageVC") as? ImageViewController else { return }
+        vc.image = image
+        vc.modalPresentationStyle = .fullScreen
+        owner.view.endEditing(true)
+        owner.present(vc, animated: true, completion: nil)
+    }
+}
+
+// Church Slavonic text (typed with the SLKey keyboard) is shown in the Ponomar Unicode font.
+enum ChurchSlavonic {
+
+    static let fontName = "Ponomar-Regular"
+
+    // Historic Cyrillic letters and combining marks that ordinary Russian/Ukrainian text never uses.
+    static func contains(_ text: String?) -> Bool {
+        guard let text = text else { return false }
+        return text.unicodeScalars.contains { scalar in
+            let v = scalar.value
+            return (0x0460...0x0489).contains(v) || (0xA640...0xA69F).contains(v)
+                || (0x1C80...0x1C8F).contains(v) || (0x2DE0...0x2DFF).contains(v)
+        }
+    }
+
+    static func font(for text: String?, base: UIFont) -> UIFont {
+        guard contains(text), let font = UIFont(name: fontName, size: base.pointSize) else { return base }
+        return font
+    }
+}
+
+// Applies the Church Slavonic font to a note editor's title and text as the user types.
+final class ChurchSlavonicFontFollower: NSObject {
+
+    private weak var textField: UITextField?
+    private weak var textView: UITextView?
+    private let fieldFont: UIFont
+    private let viewFont: UIFont
+
+    init(textField: UITextField, textView: UITextView) {
+        self.textField = textField
+        self.textView = textView
+        fieldFont = textField.font ?? UIFont.boldSystemFont(ofSize: 20)
+        viewFont = textView.font ?? UIFont.systemFont(ofSize: 20)
+        super.init()
+        textField.addTarget(self, action: #selector(update), for: .editingChanged)
+        NotificationCenter.default.addObserver(self, selector: #selector(update), name: UITextView.textDidChangeNotification, object: textView)
+        update()
+    }
+
+    @objc func update() {
+        if let field = textField {
+            let font = ChurchSlavonic.font(for: field.text, base: fieldFont)
+            if field.font != font { field.font = font }
+        }
+        if let view = textView {
+            let font = ChurchSlavonic.font(for: view.text, base: viewFont)
+            if view.font != font { view.font = font }
+        }
+    }
+}
+
 #if DEBUG
 // MARK: - Demo content for App Store screenshots (Debug builds only)
 //

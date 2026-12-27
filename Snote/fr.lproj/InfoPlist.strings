@@ -4,3 +4,4 @@
 "NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
 "NSCameraUsageDescription" = "L'appareil photo sert à prendre une photo et à la joindre à une note.";
 "NSPhotoLibraryUsageDescription" = "Vos photos servent à joindre une image à une note.";
+"NSPhotoLibraryAddUsageDescription" = "Photos est utilisé pour enregistrer l'image d'une note dans votre photothèque.";

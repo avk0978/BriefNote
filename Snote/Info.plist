@@ -26,8 +26,14 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera is used to take a photo and attach it to a note.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Photos are used to save a note's picture to your library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Your photos are used to attach a picture to a note.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Ponomar-Regular.ttf</string>
+	</array>
 	<key>UIApplicationShortcutItems</key>
 	<array>
 		<dict>

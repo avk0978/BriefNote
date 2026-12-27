@@ -13,3 +13,8 @@
 "New note" = "Новая заметка";
 "Could not save the note" = "Не удалось сохранить заметку";
 "Could not delete the note" = "Не удалось удалить заметку";
+"Close" = "Закрыть";
+"Save to Photos" = "Сохранить в Фото";
+"Share" = "Поделиться";
+"Saved to Photos" = "Сохранено в Фото";
+"Could not save the photo" = "Не удалось сохранить фото";

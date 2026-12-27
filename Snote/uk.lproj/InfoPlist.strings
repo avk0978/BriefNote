@@ -4,3 +4,4 @@
 "NSHumanReadableCopyright" = "© 2017–2026 Andrii Kolpakov";
 "NSCameraUsageDescription" = "Камера потрібна, щоб сфотографувати й прикріпити знімок до нотатки.";
 "NSPhotoLibraryUsageDescription" = "Доступ до фото потрібен, щоб прикріпити зображення до нотатки.";
+"NSPhotoLibraryAddUsageDescription" = "Доступ до Фото потрібен, щоб зберегти зображення нотатки в медіатеку.";

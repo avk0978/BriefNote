@@ -15,11 +15,20 @@ class AddViewController: UIViewController, UIImagePickerControllerDelegate, UINa
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var textView: UITextView!
     @IBOutlet weak var bottomConstraint: NSLayoutConstraint!
+    private var imageLayout: NoteImageLayout!
+    private var fontFollower: ChurchSlavonicFontFollower!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         textField.placeholder = NSLocalizedString("Title of this note", comment: "Title of this note")
         KeyboardFollower.observe(self, show: #selector(kbDidShow), hide: #selector(kbDidHide))
+        imageLayout = NoteImageLayout(imageView: imageView, textView: textView, owner: self)
+        fontFollower = ChurchSlavonicFontFollower(textField: textField, textView: textView)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        imageLayout.update()
     }
 
     @objc func kbDidShow(notification: Notification) {
@@ -40,7 +49,9 @@ class AddViewController: UIViewController, UIImagePickerControllerDelegate, UINa
     }
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-        imageView.image = (info[.editedImage] ?? info[.originalImage]) as? UIImage
+        if let image = (info[.editedImage] ?? info[.originalImage]) as? UIImage {
+            imageLayout.image = image
+        }
         picker.dismiss(animated: true, completion: nil)
     }
 

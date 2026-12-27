@@ -15,9 +15,18 @@ class NoteTableViewCell: UITableViewCell {
     @IBOutlet weak var textCell: UILabel!
     @IBOutlet weak var dateCell: UILabel!
     
+    private var nameFont: UIFont?
+    private var textFont: UIFont?
+
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
+        nameFont = nameCell.font
+        textFont = textCell.font
+    }
+
+    func applyChurchSlavonicFont(name: String?, text: String?) {
+        if let base = nameFont { nameCell.font = ChurchSlavonic.font(for: name, base: base) }
+        if let base = textFont { textCell.font = ChurchSlavonic.font(for: text, base: base) }
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

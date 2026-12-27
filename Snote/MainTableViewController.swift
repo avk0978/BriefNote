@@ -95,6 +95,7 @@ class MainTableViewController: UITableViewController, NSFetchedResultsController
         cell.accessoryType = note.block ? .checkmark : .none
         cell.nameCell.text = note.name
         cell.textCell.text = note.text
+        cell.applyChurchSlavonicFont(name: note.name, text: note.text)
         cell.dateCell.text = note.date.map { dateFormatter.string(from: $0) }
         if let imageValue = note.image {
             cell.imageCell.image = UIImage(data: imageValue)

@@ -13,3 +13,8 @@
 "New note" = "Neue Notiz";
 "Could not save the note" = "Die Notiz konnte nicht gespeichert werden";
 "Could not delete the note" = "Die Notiz konnte nicht gelöscht werden";
+"Close" = "Schließen";
+"Save to Photos" = "In Fotos sichern";
+"Share" = "Teilen";
+"Saved to Photos" = "In Fotos gesichert";
+"Could not save the photo" = "Foto konnte nicht gesichert werden";
