@@ -97,11 +97,10 @@ class MainTableViewController: UITableViewController, NSFetchedResultsController
         cell.textCell.text = note.text
         cell.applyChurchSlavonicFont(name: note.name, text: note.text)
         cell.dateCell.text = note.date.map { dateFormatter.string(from: $0) }
-        if let imageValue = note.image {
-            cell.imageCell.image = UIImage(data: imageValue)
-        } else {
-            cell.imageCell.image = UIImage(named: "Photo")
-        }
+        // No photo (or the 3.5 camera placeholder): no picture, the text uses the whole row.
+        let photo = NoteStore.photo(from: note.image)
+        cell.imageCell.image = photo
+        cell.imageCell.isHidden = photo == nil
         return cell
     }
 
